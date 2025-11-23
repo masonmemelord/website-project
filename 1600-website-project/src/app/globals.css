@@ -22,5 +22,57 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+.headerText{
+  color:#ffffff;
+};
+
+.navbar {
+    display: flex;                     
+    gap: 25px;                   
+    background-color: #292828;
+    font-size: x-large;
+    padding: 10px 20px;   
+    text-shadow: 2px 2px 2px #000000;
+    opacity: 85%;
+}
+
+.social-section {
+    padding-bottom: 120px; /* prevents overlap with fixed footer */
+}
+
+.footer {
+    display: flex;
+    gap: 100px;
+    background-color: #292828;
+    font-size: x-large;
+    padding: 10px 20px;
+    text-shadow: 2px 2px 2px #000000;
+    justify-content: center;   
+    align-items: center;   
+    width: 100%; 
+    bottom: 0;      /* Anchor it to the bottom edge of the viewport */
+    z-index: 100;  
+    position: fixed;
+    margin-top: auto;
+    opacity: 85%;
+}
+
+.background {
+    background-image: url('/images/homepage.gif'); 
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    height: 100vh;
+    margin: 0;
+}
+h1{
+    color: #FFFFFF;
+    font-size: 35px;
+    text-shadow: 2px 2px 2px #000000;
+      
+}
+.footerphoto{
+  width: 30px;
+  height: 30px;
 }

@@ -1,7 +1,7 @@
 # CMPS 1600 Project 2
 ## Answers
 
-**Name:**_________________________
+**Name:** Mason Mitchell
 
 
 Place all written answers from `README.md` here.
@@ -30,7 +30,7 @@ use client runs the code written in the user's browser. Its best for testing UI 
 use server on the other hand is better for database operations, and handling sensitive logic. It also runs on a specified server.
 
 7. What do all the tags in our layout and sign in page htmls mean, and why is their order important?
-
+tags are used to define and discern behaviors of the tsx/js file
 
 8. Please give a brief summary of each of the major technologies. What are they, and how they are important to a website?  4 - Points for each of the 4 summaries 
     - [nextjs]
