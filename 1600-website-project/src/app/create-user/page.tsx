@@ -16,7 +16,7 @@ export default function Page() {
   const [error, setError] = useState<string | null>(null);
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if(password != confirmPass){
+    if (password != confirmPass) {
       setError("Your passwords do not match");
       return;
     }
@@ -32,10 +32,36 @@ export default function Page() {
         setError(error.message);
         // ..
       });
-      redirect('/');
+    redirect('/');
   }
   return (
-    <main>
+    <div>
+      <div className="navbar">
+                <Link href="/">Home</Link>
+                <a>News</a>
+                <Link href="/sign-in">Sign In</Link>
+                <Link href="/contact-us">Contact Us</Link>
+                <audio controls className="">
+                    <source src="/music/funk.mp3" type="audio/mpeg" />
+                </audio>
+                <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
+                    <form
+                        action="/search"
+                        method="get"
+                        style={{ display: "inline-flex", alignItems: "center" }}
+                    >
+                        <label htmlFor="search-input" className="visually-hidden"></label>
+
+                        <input
+                            type="search"
+                            id="search-input"
+                            name="q"
+                            placeholder="Search..."
+                            style={{ marginRight: "8px" }}
+                        />
+                    </form>
+                </div>
+            </div>
       <div className='relative w-screen min-h-screen'>
         <div className="container mx-auto py-6 w-3xl">
           <div className='bg-slate-200 dark:bg-zinc-800 rounded-lg px-6 py-8 ring shadow-lg ring-gray-900/5 w-'>
@@ -66,7 +92,13 @@ export default function Page() {
                   <button className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
                     Create User
                   </button>
+                  <div style={{textAlign: "right"}}>
+                  <Link href={'/'} className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
+                    Return Home
+                  </Link>
                 </div>
+                </div>
+                
               </form>
             </div>
           </div>
@@ -77,7 +109,7 @@ export default function Page() {
           </div>
         </div>
       </div>
-    </main >
+    </div>
 
   )
 

@@ -34,7 +34,13 @@ body {
     font-size: x-large;
     padding: 10px 20px;   
     text-shadow: 2px 2px 2px #000000;
-    opacity: 85%;
+}
+
+.clearnavbar {
+  display: flex;
+  align-items: center;
+  gap: 350px;
+  padding: 10px 20px;
 }
 
 .social-section {
@@ -55,16 +61,31 @@ body {
     z-index: 100;  
     position: fixed;
     margin-top: auto;
-    opacity: 85%;
 }
 
-.background {
+.homebackground {
     background-image: url('/images/homepage.gif'); 
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
     height: 100vh;
     margin: 0;
+}
+.contactbackground{
+    background-image: url('/images/Rakai.gif'); 
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    height: 100vh;
+    margin: 0;
+}
+.signinbackground{
+  background-image: url('/images/Signin.jpg'); 
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  height: 100vh;
+  margin: 0;
 }
 h1{
     color: #FFFFFF;
@@ -75,4 +96,18 @@ h1{
 .footerphoto{
   width: 30px;
   height: 30px;
+}
+.verticalnav{
+    position: "fixed";
+    right: 0;
+    top: 0;
+    height: "100vh";
+    width: "200px";
+    background-color: "#333";
+    display: "flex";
+    flex-direction: "column";
+    padding: "20px";
+    gap: "20px";
+    color: "white";
+    text-align: left;
 }

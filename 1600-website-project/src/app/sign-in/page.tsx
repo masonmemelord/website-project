@@ -24,15 +24,37 @@ export default function Page() {
 
   }
   return (
-    <main>
-      <div>
-        <Link href={'/'} className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
-          Return Home
-        </Link>
-      </div>
+    <div className="signinbackground">
+      <div className="navbar">
+                <Link href="/">Home</Link>
+                <a>News</a>
+                <Link href="/sign-in">Sign In</Link>
+                <Link href="/contact-us">Contact Us</Link>
+                <audio controls className="">
+                    <source src="/music/funk.mp3" type="audio/mpeg" />
+                </audio>
+                <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
+                    <form
+                        action="/search"
+                        method="get"
+                        style={{ display: "inline-flex", alignItems: "center" }}
+                    >
+                        <label htmlFor="search-input" className="visually-hidden"></label>
+
+                        <input
+                            type="search"
+                            id="search-input"
+                            name="q"
+                            placeholder="Search... (indev)"
+                            style={{ marginRight: "8px" }}
+                        />
+                    </form>
+                </div>
+            </div>
       <div className='relative w-screen min-h-screen'>
         <div className="container mx-auto py-6 w-3xl">
           <div className='bg-slate-200 dark:bg-zinc-800 rounded-lg px-6 py-8 ring shadow-lg ring-gray-900/5 w-'>
+          
             <div className="flex flex-1 justify-center items-center">
               <h1 className="text-lg text-center">Welcome to your sign in page</h1>
             </div>
@@ -66,6 +88,6 @@ export default function Page() {
           </div>
         </div>
       </div>
-    </main >
+    </div>
   )
 }
