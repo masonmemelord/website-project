@@ -1,8 +1,23 @@
 "use client";
+
 import Link from "next/link";
+import { useState } from "react";  // <-- add this
 import { redirect } from "next/navigation";
 
+
 export default function Page() {
+    const [searchQuery, setSearchQuery] = useState("");
+
+    // Optional: redirect to /news?q=searchQuery when pressing Enter
+    const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            if (searchQuery.trim() !== "") {
+                redirect(`/news?q=${encodeURIComponent(searchQuery.trim())}`);
+            }
+        }
+    };
+    
     return (
         <div className="homebackground">
             <div className="navbar">
@@ -10,27 +25,24 @@ export default function Page() {
                 <Link href="/news">News</Link>
                 <Link href="/sign-in">Sign In</Link>
                 <Link href="/contact-us">Contact Us</Link>
-                <audio controls className="">
+
+                <audio controls>
                     <source src="/music/funk.mp3" type="audio/mpeg" />
                 </audio>
-                <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
-                    <form
-                        action="/search"
-                        method="get"
-                        style={{ display: "inline-flex", alignItems: "center" }}
-                    >
-                        <label htmlFor="search-input" className="visually-hidden"></label>
 
-                        <input
-                            type="search"
-                            id="search-input"
-                            name="q"
-                            placeholder="Search..."
-                            style={{ marginRight: "8px" }}
-                        />
-                    </form>
+                {/* Search Input */}
+                <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
+                    <input
+                        type="search"
+                        placeholder="Search articles..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onKeyDown={handleSearch}
+                        className="p-1 rounded border border-gray-400 text-white"
+                    />
                 </div>
             </div>
+
             <div style={{ textAlign: "center" }}>
                 <h1 style={{ display: "inline-block", textAlign: "center", fontSize: "75px", paddingInline: "5%" }}>Welcome to Auditorials</h1>
             </div>

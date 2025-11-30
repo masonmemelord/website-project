@@ -111,3 +111,8 @@ h1{
     color: "white";
     text-align: left;
 }
+.articleimg{
+  width: 100%;       /* stretch to fill the div width */
+  height: 100%;      /* stretch to fill the div height */
+  object-fit: cover;
+}

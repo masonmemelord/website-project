@@ -1,90 +1,126 @@
 "use client";
+
 import Link from "next/link";
 import { useState } from "react";
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../../../firebase";
-import { redirect } from "next/navigation";
+import { db } from "../../../firebase";
+import { collection, addDoc, Timestamp } from "firebase/firestore";
 
 export default function Page() {
-    function setConfirmPass(value: string): void {
-        throw new Error("Function not implemented.");
-    }
+  // REAL STATE VARIABLES
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("");
 
-    function setPassword(value: string): void {
-        throw new Error("Function not implemented.");
-    }
+  // HANDLE SUBMIT
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("Submitting...");
 
-    function setEmail(value: string): void {
-        throw new Error("Function not implemented.");
-    }
+    try {
+      await addDoc(collection(db, "contactMessages"), {
+        name,
+        email,
+        message,
+        createdAt: Timestamp.now(),
+      });
 
-    return (
+      setStatus("Message sent!");
+
+      // Reset form
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch (err) {
+      console.error(err);
+      setStatus("Error sending message.");
+    }
+  };
+
+  return (
     <div className="contactbackground">
-        <div className="navbar">
-                <Link href="/">Home</Link>
-                <a>News</a>
-                <Link href="/sign-in">Sign In</Link>
-                <Link href="/contact-us">Contact Us</Link>
-                <audio controls className="">
-                    <source src="/music/funk.mp3" type="audio/mpeg" />
-                </audio>
-                <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
-                    <form
-                        action="/search"
-                        method="get"
-                        style={{ display: "inline-flex", alignItems: "center" }}
-                    >
-                        <label htmlFor="search-input" className="visually-hidden"></label>
+      <div className="navbar">
+        <Link href="/">Home</Link>
+        <Link href="/news">News</Link>
+        <Link href="/sign-in">Sign In</Link>
+        <Link href="/contact-us">Contact Us</Link>
 
-                        <input
-                            type="search"
-                            id="search-input"
-                            name="q"
-                            placeholder="Search..."
-                            style={{ marginRight: "8px" }}
-                        />
-                    </form>
-                </div>
-            </div>
-            <div>
-        <div className="container mx-auto py-6 w-3xl">
-          <div>
-            <div className="flex flex-1 justify-center items-center">
-              <h1 className="text-lg text-center" style={{ marginTop: "50px" }}>Contact Us!</h1>
-            </div>
-            <div className="w-full m-w-xs mt-15 dark:bg-zinc-700 rounded-lg bg-slate-300" >
-              <form className="shadow-md rounded px-8 pt-6 pb-8 mb-4">
-                <div className="mb-4">
-                  <label className="block dark:text-slate-100 text-gray-700 text-sm font-bold mb-2 rounded-lg" htmlFor="username">
-                    Name
-                  </label>
-                  <input className="shadow appearance-none bg-white rounded w-full py-2 px-3 text-gray-700 dark:text-slate-100 leading-tighy focus:outline-none focus:shadow-outline dark:bg-zinc-800" id="username" type="text" placeholder="HunnidBandSam" onChange={e => setEmail(e.target.value)} required />
-                </div>
-                <div className="mb-6">
-                  <label className="block dark:text-slate-100 text-gray-700 text-sm font-bold mb-2 rounded-lg" htmlFor="password">
-                    Email
-                  </label>
-                  <input className="shadow bg-white appearance-none rounded w-full py-2 px-3 text-gray-700 dark:text-slate-100 leading-tighy focus:outline-none focus:shadow-outline dark:bg-zinc-800" id="password" type="password" placeholder="ilovemusic@archivalsounds" onChange={e => setPassword(e.target.value)} required />
-                </div>
-                <div className="mb-6">
-                  <label className="block dark:text-slate-100 text-gray-700 text-sm font-bold mb-2 rounded-lg" htmlFor="password">
-                    Message
-                  </label>
-                  <input className="shadow bg-white appearance-none rounded w-full py-2 px-3 text-gray-700 dark:text-slate-100 leading-tighy focus:outline-none focus:shadow-outline dark:bg-zinc-800" id="password" type="password" placeholder="#LetsCollabTwin" onChange={e => setConfirmPass(e.target.value)} required />
-                </div>
-                <div className=" flex items-center justify-between">
-                  <button className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
-                    Submit
-                  </button>
-                  <div style={{textAlign: "right"}}>
-                </div>
-                </div>
-              </form>
-            </div>
-          </div>
+        <audio controls>
+          <source src="/music/funk.mp3" type="audio/mpeg" />
+        </audio>
+
+        <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
+          <form action="/search" method="get">
+            <input type="search" name="q" placeholder="Search..." />
+          </form>
         </div>
       </div>
-    </div>
+
+      <div className="container mx-auto py-6 w-3xl">
+        <div className="flex justify-center items-center">
+          <h1 className="text-lg text-center mt-12">Contact Us!</h1>
+        </div>
+
         
-    );
+          <form onSubmit={handleSubmit} className="shadow-md rounded px-8 pt-6 pb-8 mb-4">
+
+            <div className="mb-4">
+              <label className="block text-gray-700 dark:text-slate-100 text-sm font-bold mb-2">
+                Name
+              </label>
+              <input
+                type="text"
+                className="shadow bg-white dark:bg-zinc-800 rounded w-full py-2 px-3 text-gray-700 dark:text-slate-100"
+                placeholder="HunnidBandSam"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="block text-gray-700 dark:text-slate-100 text-sm font-bold mb-2">
+                Email
+              </label>
+              <input
+                type="email"
+                className="shadow bg-white dark:bg-zinc-800 rounded w-full py-2 px-3 text-gray-700 dark:text-slate-100"
+                placeholder="ilovemusic@archivalsounds.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-gray-700 dark:text-slate-100 text-sm font-bold mb-2">
+                Message
+              </label>
+              <textarea
+                className="shadow bg-white dark:bg-zinc-800 rounded w-full py-2 px-3 text-gray-700 dark:text-slate-100"
+                placeholder="#LetsCollabTwin"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                rows={4}
+                required
+              />
+            </div>
+
+            <button
+              className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded"
+              type="submit"
+            >
+              Submit
+            </button>
+
+            {status && (
+              <p className="mt-4 text-center text-white">
+                {status}
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
+    
+  );
 }

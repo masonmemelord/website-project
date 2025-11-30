@@ -27,7 +27,7 @@ export default function Page() {
     <div className="signinbackground">
       <div className="navbar">
                 <Link href="/">Home</Link>
-                <a>News</a>
+                <Link href="/news">News</Link>
                 <Link href="/sign-in">Sign In</Link>
                 <Link href="/contact-us">Contact Us</Link>
                 <audio controls className="">
