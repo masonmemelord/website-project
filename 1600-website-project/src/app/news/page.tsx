@@ -7,7 +7,6 @@ import { articles } from "../articles/articles-data";
 export default function NewsPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Filter articles based on search input
   const filteredArticles = articles.filter(
     (article) =>
       article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -44,14 +43,24 @@ export default function NewsPage() {
         key={article.slug}
         className="p-6 bg-[#1a1a1a] text-white rounded-xl shadow hover:shadow-lg transition"
       >
-        <Link href={`/articles/${article.slug}`}>
+        {article.image && (
+          <img 
+            src={article.image}
+            alt={article.title}
+            className="w-full h-48 object-cover rounded-lg mb-4"
+          />
+        )}
+
+        <Link href={`${article.slug}`}>
           <h2 className="text-2xl font-bold mb-2 hover:text-blue-400">
             {article.title}
           </h2>
         </Link>
+
         <p className="text-gray-300">{article.description}</p>
+
         <Link
-          href={`/articles/${article.slug}`}
+          href={`${article.slug}`}
           className="mt-3 inline-block text-blue-400 underline"
         >
           Read More
@@ -62,6 +71,7 @@ export default function NewsPage() {
     <p className="text-gray-400">No articles found.</p>
   )}
 </div>
+
 
     </div>
   );

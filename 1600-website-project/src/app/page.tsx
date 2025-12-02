@@ -1,22 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";  // <-- add this
-import { redirect } from "next/navigation";
 
 
 export default function Page() {
-    const [searchQuery, setSearchQuery] = useState("");
-
-    // Optional: redirect to /news?q=searchQuery when pressing Enter
-    const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            if (searchQuery.trim() !== "") {
-                redirect(`/news?q=${encodeURIComponent(searchQuery.trim())}`);
-            }
-        }
-    };
+    
     
     return (
         <div className="homebackground">
@@ -30,17 +18,7 @@ export default function Page() {
                     <source src="/music/funk.mp3" type="audio/mpeg" />
                 </audio>
 
-                {/* Search Input */}
-                <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
-                    <input
-                        type="search"
-                        placeholder="Search articles..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        onKeyDown={handleSearch}
-                        className="p-1 rounded border border-gray-400 text-white"
-                    />
-                </div>
+                
             </div>
 
             <div style={{ textAlign: "center" }}>
@@ -59,8 +37,8 @@ export default function Page() {
             <div>
                 <div className="footer">
                     <h2>Follow our Social Medias!</h2>
-                    <a href="instagram.com" style={{ width: "125px", height: "100px", textAlign: "center" }}><img src="/images/instagram.png" />Instagram</a>
-                    <a href="facebook.com" style={{ width: "125px", height: "60px", textAlign: "center" }}><img src="/images/YouTube.svg.png" />Youtube</a>
+                    <a href="https://www.instagram.com/prod.marrgiela/" style={{ width: "125px", height: "100px", textAlign: "center" }}><img src="/images/instagram.png" />Instagram</a>
+                    <a href="https://www.youtube.com/@Prod.Marrgiela" style={{ width: "100px", height: "100px", textAlign: "center" }}><img src="/images/YouTube.png" />Youtube</a>
                     <a href="X.com" style={{ width: "75px", height: "100px", textAlign: "center" }}><img src="/images/twitter.png" />Twitter</a>
                 </div>
             </div>

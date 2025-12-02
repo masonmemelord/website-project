@@ -72,7 +72,7 @@ export default function DrillHistoryPage() {
             audiences, while UK and US scenes continue to innovate. To explore foundational
             drill tracks, check out{" "}
             <a
-              href="https://www.youtube.com/watch?v=7x1yHW2i7vY"
+              href="https://www.youtube.com/watch?v=2WcRXJ4piHg"
               className="text-blue-400 underline"
               target="_blank"
             >
@@ -80,7 +80,7 @@ export default function DrillHistoryPage() {
             </a>
             ,{" "}
             <a
-              href="https://www.youtube.com/watch?v=H9L2WTt3H2I"
+              href="https://www.youtube.com/watch?v=oorVWW9ywG0"
               className="text-blue-400 underline"
               target="_blank"
             >
@@ -88,7 +88,7 @@ export default function DrillHistoryPage() {
             </a>
             , and{" "}
             <a
-              href="https://www.youtube.com/watch?v=7sZpTb1z3H8"
+              href="https://www.youtube.com/watch?v=GbUQG-qgdtg"
               className="text-blue-400 underline"
               target="_blank"
             >
