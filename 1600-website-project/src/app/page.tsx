@@ -13,27 +13,20 @@ export default function Page() {
                 <Link href="/news">News</Link>
                 <Link href="/sign-in">Sign In</Link>
                 <Link href="/contact-us">Contact Us</Link>
-
                 <audio controls>
                     <source src="/music/funk.mp3" type="audio/mpeg" />
                 </audio>
-
-                
             </div>
 
             <div style={{ textAlign: "center" }}>
-                <h1 style={{ display: "inline-block", textAlign: "center", fontSize: "75px", paddingInline: "5%" }}>Welcome to Auditorials</h1>
+                <h1 style={{ display: "inline-block", textAlign: "center", fontSize: "75px", paddingInline: "2.5%" }}>Welcome to Auditorials</h1>
             </div>
-            <div>
-                <div className={"clearnavbar"}>
-                    <h1>Check out some of our new editorials!</h1>
-                    <div className="verticalnav">
-                        <h1>Popular genres</h1>
-                    </div>
-                </div>
-
-                <Link href={"/news"}><img></img></Link>
+            <div style={{textAlign: "center"}}>
+                <h1>Check out some of our new editorials!</h1>
+                <h1 style={{textAlign: "center", fontSize: "50px", }}><br></br><br></br><br></br><br></br>Who are we?</h1>
+                <h2>Auditorials is a blog-style website that is based around preserving, promoting and creating music, both new and old.</h2>
             </div>
+            
             <div>
                 <div className="footer">
                     <h2>Follow our Social Medias!</h2>

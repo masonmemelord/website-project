@@ -33,23 +33,6 @@ export default function Page() {
                 <audio controls className="">
                     <source src="/music/funk.mp3" type="audio/mpeg" />
                 </audio>
-                <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
-                    <form
-                        action="/search"
-                        method="get"
-                        style={{ display: "inline-flex", alignItems: "center" }}
-                    >
-                        <label htmlFor="search-input" className="visually-hidden"></label>
-
-                        <input
-                            type="search"
-                            id="search-input"
-                            name="q"
-                            placeholder="Search... (indev)"
-                            style={{ marginRight: "8px" }}
-                        />
-                    </form>
-                </div>
             </div>
       <div className='relative w-screen min-h-screen'>
         <div className="container mx-auto py-6 w-3xl">
@@ -64,7 +47,7 @@ export default function Page() {
                   <label className="block dark:text-slate-100 text-gray-700 text-sm font-bold mb-2 rounded-lg" htmlFor="username">
                     Email
                   </label>
-                  <input className="shadow appearance-none bg-white rounded w-full py-2 px-3 text-gray-700 dark:text-slate-100 leading-tighy focus:outline-none focus:shadow-outline dark:bg-zinc-800" id="username" type="text" placeholder="frankiesoltero@email.com" value={email} onChange={e => setEmail(e.target.value)} required />
+                  <input className="shadow appearance-none bg-white rounded w-full py-2 px-3 text-gray-700 dark:text-slate-100 leading-tighy focus:outline-none focus:shadow-outline dark:bg-zinc-800" id="username" type="text" placeholder="ilovemusic@archivalsounds" value={email} onChange={e => setEmail(e.target.value)} required />
                 </div>
                 <div className="mb-6">
                   <label className="block dark:text-slate-100 text-gray-700 text-sm font-bold mb-2 rounded-lg" htmlFor="password">

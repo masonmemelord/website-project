@@ -50,9 +50,6 @@ export default function Page() {
         </audio>
 
         <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
-          <form action="/search" method="get">
-            <input type="search" name="q" placeholder="Search..." />
-          </form>
         </div>
       </div>
 

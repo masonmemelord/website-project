@@ -44,23 +44,6 @@ export default function Page() {
                 <audio controls className="">
                     <source src="/music/funk.mp3" type="audio/mpeg" />
                 </audio>
-                <div style={{ marginLeft: "auto", marginTop: "-10px" }}>
-                    <form
-                        action="/search"
-                        method="get"
-                        style={{ display: "inline-flex", alignItems: "center" }}
-                    >
-                        <label htmlFor="search-input" className="visually-hidden"></label>
-
-                        <input
-                            type="search"
-                            id="search-input"
-                            name="q"
-                            placeholder="Search..."
-                            style={{ marginRight: "8px" }}
-                        />
-                    </form>
-                </div>
             </div>
       <div className='relative w-screen min-h-screen'>
         <div className="container mx-auto py-6 w-3xl">
